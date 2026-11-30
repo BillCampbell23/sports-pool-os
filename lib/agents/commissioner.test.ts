@@ -5,7 +5,7 @@ import type { EntryRow, GameRow, PlayerRow, PoolRow, WeekResultRow, WeekRow } fr
 
 const pool: PoolRow = {
   id: 'pool1', name: 'Sunday Money', season: 2026, buy_in_cents: 1000,
-  settings: { autopick_enabled: true, provider: 'espn', timezone: 'America/Chicago', cashtag: '$Lafaze2009' },
+  settings: { autopick_enabled: true, provider: 'espn', timezone: 'America/Chicago', cashtag: '$examplepool' },
   created_at: '',
 };
 
@@ -84,7 +84,7 @@ describe('commissioner', () => {
     expect(unpaid).toBeDefined();
     if (unpaid && unpaid.type === 'notify') {
       expect(unpaid.body).toContain('$10.00');
-      expect(unpaid.body).toContain('https://cash.app/$Lafaze2009/10.00');
+      expect(unpaid.body).toContain('https://cash.app/$examplepool/10.00');
     }
   });
 
@@ -99,7 +99,7 @@ describe('commissioner', () => {
     const actions = commissioner.decide(
       state({
         week: { ...week, status: 'frozen' },
-        players: [player('p1', 'bill@x.test'), player('p2', 'ken@x.test')],
+        players: [player('p1', 'bill@x.test'), player('p2', 'jordan@x.test')],
         results: [result('p1', 1, 2000), result('p2', 2, 0)],
       }),
     );

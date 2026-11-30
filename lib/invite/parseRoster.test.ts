@@ -105,12 +105,12 @@ describe('parseRoster', () => {
   });
 
   it('keeps good lines when a bad one sits between them', () => {
-    const parsed = parseRoster('Bill, bill@x.test\n, orphan@x.test\nKenneth, ken@x.test');
+    const parsed = parseRoster('Bill, bill@x.test\n, orphan@x.test\nJordan, jordan@x.test');
     expect(parsed.players).toHaveLength(2);
     expect(parsed.errors).toHaveLength(1);
   });
 
   it('handles CRLF line endings, which is what a paste from Windows carries', () => {
-    expect(parseRoster('Bill, bill@x.test\r\nKenneth, ken@x.test').players).toHaveLength(2);
+    expect(parseRoster('Bill, bill@x.test\r\nJordan, jordan@x.test').players).toHaveLength(2);
   });
 });

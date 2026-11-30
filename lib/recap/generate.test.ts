@@ -6,7 +6,7 @@ const input = {
   potCents: 3000,
   rows: [
     { name: 'Bill', correct: 11, incorrect: 2, rank: 1, payoutCents: 3000, tiebreakDelta: 1, autoPicks: 0 },
-    { name: 'Kenneth', correct: 4, incorrect: 9, rank: 2, payoutCents: 0, tiebreakDelta: 20, autoPicks: 5 },
+    { name: 'Jordan', correct: 4, incorrect: 9, rank: 2, payoutCents: 0, tiebreakDelta: 20, autoPicks: 5 },
   ],
 };
 
@@ -16,9 +16,9 @@ function clientReturning(content: unknown, stopReason = 'end_turn') {
 
 describe('generateRecap', () => {
   it('returns the model text when the call succeeds', async () => {
-    const client = clientReturning([{ type: 'text', text: 'Bill ran away with it. Kenneth, we need to talk.' }]);
+    const client = clientReturning([{ type: 'text', text: 'Bill ran away with it. Jordan, we need to talk.' }]);
     const text = await generateRecap({ client }, input);
-    expect(text).toBe('Bill ran away with it. Kenneth, we need to talk.');
+    expect(text).toBe('Bill ran away with it. Jordan, we need to talk.');
   });
 
   it('sends the model id and effort the spec requires', async () => {

@@ -35,7 +35,7 @@ const commissioner = {
 const regularPlayer = {
   id: 'player1',
   pool_id: 'pool1',
-  name: 'Kenneth',
+  name: 'Jordan',
   email: null,
   phone: null,
   magic_token: 'player-tok',
@@ -94,7 +94,7 @@ const removeEntryMock = vi.fn(async () => {});
 const setActiveMock = vi.fn(async () => {});
 const setEmailMock = vi.fn(async () => 'ok' as 'ok' | 'duplicate');
 const playersById = new Map<string, { id: string; pool_id: string; name: string }>([
-  ['player1', { id: 'player1', pool_id: 'pool1', name: 'Kenneth' }],
+  ['player1', { id: 'player1', pool_id: 'pool1', name: 'Jordan' }],
   ['player-in-pool2', { id: 'player-in-pool2', pool_id: 'pool2', name: 'Stranger' }],
 ]);
 const updateMock = vi.fn(() => ({ eq: vi.fn(async () => ({ error: null })) }));
@@ -177,7 +177,7 @@ describe('addPlayer authorization', () => {
     viewer = null;
     vi.stubEnv('NEXT_PUBLIC_BASE_URL', 'https://sports-pool-os.example');
 
-    const result = await addPlayer('bogus-tok', 'Kenneth', null);
+    const result = await addPlayer('bogus-tok', 'Jordan', null);
 
     expect(result).toEqual({ ok: false, reason: expect.stringContaining('not authorized') });
     expect(createMock).not.toHaveBeenCalled();
@@ -187,7 +187,7 @@ describe('addPlayer authorization', () => {
     viewer = { ...commissioner, is_active: false };
     vi.stubEnv('NEXT_PUBLIC_BASE_URL', 'https://sports-pool-os.example');
 
-    const result = await addPlayer('commish-tok', 'Kenneth', null);
+    const result = await addPlayer('commish-tok', 'Jordan', null);
 
     expect(result.ok).toBe(false);
     expect(createMock).not.toHaveBeenCalled();
@@ -197,7 +197,7 @@ describe('addPlayer authorization', () => {
     viewer = regularPlayer;
     vi.stubEnv('NEXT_PUBLIC_BASE_URL', 'https://sports-pool-os.example');
 
-    const result = await addPlayer('player-tok', 'Kenneth', null);
+    const result = await addPlayer('player-tok', 'Jordan', null);
 
     expect(result).toEqual({ ok: false, reason: expect.stringContaining('not authorized') });
     expect(createMock).not.toHaveBeenCalled();
@@ -208,7 +208,7 @@ describe('addPlayer without a configured base URL', () => {
   it('fails clearly instead of handing back an unpasteable invite', async () => {
     vi.stubEnv('NEXT_PUBLIC_BASE_URL', '');
 
-    const result = await addPlayer('commish-tok', 'Kenneth', null);
+    const result = await addPlayer('commish-tok', 'Jordan', null);
 
     expect(result).toEqual({ ok: false, reason: expect.stringContaining('NEXT_PUBLIC_BASE_URL') });
     expect(createMock).not.toHaveBeenCalled();
@@ -217,7 +217,7 @@ describe('addPlayer without a configured base URL', () => {
   it('still adds the player and builds a real invite once the base URL is set', async () => {
     vi.stubEnv('NEXT_PUBLIC_BASE_URL', 'https://sports-pool-os.example');
 
-    const result = await addPlayer('commish-tok', 'Kenneth', null);
+    const result = await addPlayer('commish-tok', 'Jordan', null);
 
     expect(result.ok).toBe(true);
     if (result.ok) {
@@ -240,7 +240,7 @@ describe('addPlayer without a configured base URL', () => {
     vi.stubEnv('NEXT_PUBLIC_BASE_URL', 'https://sports-pool-os.example');
     createMock.mockImplementation(async () => null);
 
-    const result = await addPlayer('commish-tok', 'Kenneth', 'ken@x.test');
+    const result = await addPlayer('commish-tok', 'Jordan', 'jordan@x.test');
 
     expect(result.ok).toBe(false);
     if (!result.ok) {
@@ -255,7 +255,7 @@ describe('addPlayer without a configured base URL', () => {
     // to the roster must never be a privilege escalation.
     vi.stubEnv('NEXT_PUBLIC_BASE_URL', 'https://sports-pool-os.example');
 
-    await addPlayer('commish-tok', 'Kenneth', null);
+    await addPlayer('commish-tok', 'Jordan', null);
 
     expect(createMock.mock.calls[0]![0]).toMatchObject({ is_commissioner: false });
   });
@@ -371,7 +371,7 @@ describe('forceTick without a configured base URL', () => {
 });
 
 describe('addRoster', () => {
-  const roster = ['Bill, bill@x.test', 'Kenneth, ken@x.test'].join(String.fromCharCode(10));
+  const roster = ['Bill, bill@x.test', 'Jordan, jordan@x.test'].join(String.fromCharCode(10));
 
   beforeEach(() => {
     vi.stubEnv('NEXT_PUBLIC_BASE_URL', 'https://sports-pool-os.example');
@@ -396,7 +396,7 @@ describe('addRoster', () => {
 
   it('reports a duplicate and keeps going with the rest of the roster', async () => {
     createMock.mockImplementation(async (player) =>
-      player.email === 'ken@x.test' ? null : { ...player, id: 'new1', created_at: '' },
+      player.email === 'jordan@x.test' ? null : { ...player, id: 'new1', created_at: '' },
     );
     const result = await addRoster('commish-tok', roster);
     if (result.ok) {
@@ -500,7 +500,7 @@ describe('setPlayerEmail', () => {
 
   it('reports a duplicate as a sentence', async () => {
     setEmailMock.mockImplementation(async () => 'duplicate');
-    const result = await setPlayerEmail('commish-tok', 'player1', 'taken@x.test');
+    const result = await setPlayerEmail('commish-tok', 'player1', 'tajordan@x.test');
     expect(result).toEqual({ ok: false, reason: 'somebody in this pool already uses that address' });
   });
 

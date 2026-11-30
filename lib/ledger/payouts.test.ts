@@ -93,9 +93,9 @@ describe('computePayouts', () => {
 
 describe('unpaidLines', () => {
   it('lists only the unpaid entries with a pre-filled link', () => {
-    const lines = unpaidLines([entry('p1', true), entry('p2', false)], '$Lafaze2009');
+    const lines = unpaidLines([entry('p1', true), entry('p2', false)], '$examplepool');
     expect(lines).toEqual([
-      { playerId: 'p2', owedCents: 1000, payLink: 'https://cash.app/$Lafaze2009/10.00' },
+      { playerId: 'p2', owedCents: 1000, payLink: 'https://cash.app/$examplepool/10.00' },
     ]);
   });
 
@@ -106,11 +106,11 @@ describe('unpaidLines', () => {
 
 describe('cashAppLink', () => {
   it('formats cents as dollars', () => {
-    expect(cashAppLink('$Lafaze2009', 1000)).toBe('https://cash.app/$Lafaze2009/10.00');
-    expect(cashAppLink('$Lafaze2009', 2050)).toBe('https://cash.app/$Lafaze2009/20.50');
+    expect(cashAppLink('$examplepool', 1000)).toBe('https://cash.app/$examplepool/10.00');
+    expect(cashAppLink('$examplepool', 2050)).toBe('https://cash.app/$examplepool/20.50');
   });
 
   it('tolerates a cashtag written without the dollar sign', () => {
-    expect(cashAppLink('Lafaze2009', 1000)).toBe('https://cash.app/$Lafaze2009/10.00');
+    expect(cashAppLink('examplepool', 1000)).toBe('https://cash.app/$examplepool/10.00');
   });
 });

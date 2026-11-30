@@ -30,7 +30,7 @@ const p = (playerId: string, gameId: string, abbr: string): PickInput => ({
 const base: StandingsInput = {
   players: [
     { id: 'p1', name: 'Bill' },
-    { id: 'p2', name: 'Kenneth' },
+    { id: 'p2', name: 'Jordan' },
   ],
   games: [],
   picks: [],
@@ -62,9 +62,9 @@ describe('buildStandings', () => {
     expect(bill.voided).toBe(1);
     expect(bill.stillAlive).toBe(1);
 
-    const kenneth = standings.find((s) => s.playerId === 'p2')!;
-    expect(kenneth.correct).toBe(0);
-    expect(kenneth.incorrect).toBe(1);
+    const jordan = standings.find((s) => s.playerId === 'p2')!;
+    expect(jordan.correct).toBe(0);
+    expect(jordan.incorrect).toBe(1);
   });
 
   it('includes a player with no picks at all', () => {

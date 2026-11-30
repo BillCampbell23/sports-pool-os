@@ -6,14 +6,14 @@ afterEach(cleanup);
 
 const rows = [
   { playerId: 'p1', name: 'Bill', correct: 11, incorrect: 2, voided: 0, stillAlive: 3, predictedTotal: 47, tiebreakDelta: null, rank: 1 },
-  { playerId: 'p2', name: 'Kenneth', correct: 9, incorrect: 4, voided: 0, stillAlive: 3, predictedTotal: 51, tiebreakDelta: null, rank: 2 },
+  { playerId: 'p2', name: 'Jordan', correct: 9, incorrect: 4, voided: 0, stillAlive: 3, predictedTotal: 51, tiebreakDelta: null, rank: 2 },
 ];
 
 describe('StandingsTable', () => {
   it('lists players in finishing order', () => {
     render(<StandingsTable rows={rows} potCents={2000} tiebreakStarted={false} />);
     const names = screen.getAllByTestId('standing-name').map((n) => n.textContent);
-    expect(names).toEqual(['Bill', 'Kenneth']);
+    expect(names).toEqual(['Bill', 'Jordan']);
   });
 
   it('shows how much is still winnable', () => {

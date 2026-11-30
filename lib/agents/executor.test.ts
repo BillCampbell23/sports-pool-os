@@ -274,7 +274,7 @@ describe('executeActions', () => {
 
   it('releases only the failed recipient delivery key when some recipients failed, to avoid double-sending', async () => {
     const d = deps();
-    const secondPlayer: PlayerRow = { ...player, id: 'p2', email: 'kenneth@x.test' };
+    const secondPlayer: PlayerRow = { ...player, id: 'p2', email: 'jordan@x.test' };
     const twoPlayers = { ...state, players: [player, secondPlayer] };
     let call = 0;
     d.channel.send = async () => {

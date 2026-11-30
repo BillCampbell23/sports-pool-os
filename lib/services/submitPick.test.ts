@@ -26,7 +26,7 @@ const poolRow: PoolRow = {
   name: 'Sunday Money',
   season: 2026,
   buy_in_cents: 1000,
-  settings: { autopick_enabled: false, provider: 'espn', timezone: 'America/Chicago', cashtag: '$Lafaze2009' },
+  settings: { autopick_enabled: false, provider: 'espn', timezone: 'America/Chicago', cashtag: '$examplepool' },
   created_at: '',
 };
 

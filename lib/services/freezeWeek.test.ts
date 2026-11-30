@@ -5,7 +5,7 @@ import type { EntryRow, GameRow, PickRow, PlayerRow, PoolRow, WeekRow } from '@/
 
 const poolRow: PoolRow = {
   id: 'pool1', name: 'Sunday Money', season: 2026, buy_in_cents: 1000,
-  settings: { autopick_enabled: true, provider: 'espn', timezone: 'America/Chicago', cashtag: '$Lafaze2009' },
+  settings: { autopick_enabled: true, provider: 'espn', timezone: 'America/Chicago', cashtag: '$examplepool' },
   created_at: '',
 };
 
@@ -41,7 +41,7 @@ function stubRepos(over: { week?: WeekRow } = {}) {
   const written: { results?: unknown[]; status?: string } = {};
   const repos = {
     pools: { get: async () => poolRow },
-    players: { listActive: async () => [player('p1', 'Bill'), player('p2', 'Kenneth')], getByToken: async () => null, getById: async () => null },
+    players: { listActive: async () => [player('p1', 'Bill'), player('p2', 'Jordan')], getByToken: async () => null, getById: async () => null },
     games: { listByWeek: async () => [game('g1', 24, 20), game('g2', 27, 24)], getById: async () => null, upsertMany: async () => {} },
     weekExclusions: { listByWeek: async () => [], add: async () => {}, remove: async () => {} },
     weeks: {

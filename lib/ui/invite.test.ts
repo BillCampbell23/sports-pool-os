@@ -18,12 +18,12 @@ describe('buildInvite', () => {
     const message = buildInvite({
       baseUrl: 'https://sports-pool-os.example',
       token: 'abc123',
-      playerName: 'Kenneth',
+      playerName: 'Jordan',
       poolName: 'Sunday Money',
       buyInCents: 1000,
     });
     expect(message).toContain('https://sports-pool-os.example/p/abc123');
-    expect(message).toContain('Kenneth');
+    expect(message).toContain('Jordan');
     expect(message).toContain('$10.00');
   });
 
@@ -31,7 +31,7 @@ describe('buildInvite', () => {
     const message = buildInvite({
       baseUrl: 'https://sports-pool-os.example',
       token: 'abc123',
-      playerName: 'Kenneth',
+      playerName: 'Jordan',
       poolName: 'Sunday Money',
       buyInCents: 1000,
     });
@@ -68,7 +68,7 @@ describe('buildCommissionerInvite', () => {
     const message = buildInvite({
       baseUrl: 'https://sports-pool-os.example',
       token: 'abc123',
-      playerName: 'Kenneth',
+      playerName: 'Jordan',
       poolName: 'Sunday Money',
       buyInCents: 1000,
     });

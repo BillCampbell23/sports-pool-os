@@ -3,7 +3,7 @@ import { plainSummary } from '@/lib/recap/summary';
 
 const rows = [
   { name: 'Bill', correct: 11, incorrect: 2, rank: 1, payoutCents: 3000, tiebreakDelta: 1, autoPicks: 0 },
-  { name: 'Kenneth', correct: 9, incorrect: 4, rank: 2, payoutCents: 0, tiebreakDelta: 9, autoPicks: 3 },
+  { name: 'Jordan', correct: 9, incorrect: 4, rank: 2, payoutCents: 0, tiebreakDelta: 9, autoPicks: 3 },
 ];
 
 describe('plainSummary', () => {
@@ -17,7 +17,7 @@ describe('plainSummary', () => {
 
   it('lists everyone in finishing order', () => {
     const text = plainSummary({ weekNumber: 3, potCents: 3000, rows });
-    expect(text.indexOf('Bill')).toBeLessThan(text.indexOf('Kenneth'));
+    expect(text.indexOf('Bill')).toBeLessThan(text.indexOf('Jordan'));
   });
 
   it('handles a week nobody won', () => {

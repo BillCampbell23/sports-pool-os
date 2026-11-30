@@ -6,7 +6,7 @@ afterEach(cleanup);
 
 const lines = [
   { playerId: 'p1', name: 'Bill', paid: true, owedCents: 1000, payLink: null },
-  { playerId: 'p2', name: 'Kenneth', paid: false, owedCents: 1000, payLink: 'https://cash.app/$Lafaze2009/10.00' },
+  { playerId: 'p2', name: 'Jordan', paid: false, owedCents: 1000, payLink: 'https://cash.app/$examplepool/10.00' },
 ];
 
 describe('PaidStrip', () => {
@@ -20,7 +20,7 @@ describe('PaidStrip', () => {
     render(<PaidStrip lines={lines} />);
     expect(screen.getByRole('link', { name: /pay/i })).toHaveAttribute(
       'href',
-      'https://cash.app/$Lafaze2009/10.00',
+      'https://cash.app/$examplepool/10.00',
     );
     expect(screen.getAllByRole('link')).toHaveLength(1);
   });
